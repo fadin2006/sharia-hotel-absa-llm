@@ -1,0 +1,78 @@
+{
+  "FP_COST": 1.0,
+  "FN_COST": 5.0,
+  "rows": [
+    {
+      "weight_rare_class": 1,
+      "FP": 0,
+      "FN": 158,
+      "recall": 0.0,
+      "precision": 0.0,
+      "cost_per_item": 0.2633
+    },
+    {
+      "weight_rare_class": 1.5,
+      "FP": 0,
+      "FN": 157,
+      "recall": 0.006,
+      "precision": 1.0,
+      "cost_per_item": 0.2617
+    },
+    {
+      "weight_rare_class": 2,
+      "FP": 3,
+      "FN": 156,
+      "recall": 0.013,
+      "precision": 0.4,
+      "cost_per_item": 0.261
+    },
+    {
+      "weight_rare_class": 3,
+      "FP": 17,
+      "FN": 148,
+      "recall": 0.063,
+      "precision": 0.37,
+      "cost_per_item": 0.2523
+    },
+    {
+      "weight_rare_class": 5,
+      "FP": 126,
+      "FN": 131,
+      "recall": 0.171,
+      "precision": 0.176,
+      "cost_per_item": 0.2603
+    },
+    {
+      "weight_rare_class": 8,
+      "FP": 318,
+      "FN": 103,
+      "recall": 0.348,
+      "precision": 0.147,
+      "cost_per_item": 0.2777
+    },
+    {
+      "weight_rare_class": 12,
+      "FP": 568,
+      "FN": 76,
+      "recall": 0.519,
+      "precision": 0.126,
+      "cost_per_item": 0.316
+    },
+    {
+      "weight_rare_class": 20,
+      "FP": 946,
+      "FN": 53,
+      "recall": 0.665,
+      "precision": 0.1,
+      "cost_per_item": 0.4037
+    }
+  ],
+  "best": {
+    "weight_rare_class": 3,
+    "FP": 17,
+    "FN": 148,
+    "recall": 0.063,
+    "precision": 0.37,
+    "cost_per_item": 0.2523
+  }
+}

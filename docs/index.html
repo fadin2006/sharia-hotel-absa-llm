@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sharia hotel ABSA with LLMs | M Fahrudin Muna</title>
+<style>
+:root{--ink:#17252f;--mut:#5a6b78;--acc:#0f7a6c;--acc2:#c98b1c;--bg:#f7f8f6;--card:#fff;--line:#dde3e0}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#0f5e54,#0f7a6c 60%,#1c8f7e);color:#fff;padding:56px 7vw 44px}
+header h1{margin:0 0 10px;font-size:clamp(26px,4vw,40px);line-height:1.2;max-width:900px}header p{margin:0;max-width:820px;opacity:.92}
+.tag{display:inline-block;background:var(--acc2);color:#fff;border-radius:4px;padding:2px 10px;font-size:13px;margin-bottom:14px;font-weight:600}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 7vw;display:flex;gap:18px;flex-wrap:wrap;font-size:14px;z-index:2}
+nav a{color:var(--acc);text-decoration:none;font-weight:600}
+main{padding:10px 7vw 60px;max-width:1150px}section{margin-top:38px}h2{font-size:24px;border-left:5px solid var(--acc);padding-left:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}.card h3{margin:0 0 6px;font-size:17px;color:var(--acc)}
+.status{font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px}.done{background:#dff2ec;color:#0f5e54}.dev{background:#fdf0d8;color:#8a5b0a}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef3f1}
+tr.best td{background:#fdf0d8;font-weight:600}.m{color:var(--mut);font-size:12px}
+figure{margin:0}figure img{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}figcaption{font-size:13px;color:var(--mut)}
+code,pre{font-family:Consolas,monospace;font-size:13px}pre{background:#14232c;color:#e6f1ee;padding:14px;border-radius:6px;overflow:auto}
+.note{background:#fff8e8;border-left:4px solid var(--acc2);padding:10px 14px;border-radius:4px}footer{padding:24px 7vw;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+ol li,ul li{margin-bottom:6px}
+</style></head><body>
+<header><span class="tag">Research project · in development</span>
+<h1>Aspect-based sentiment analysis of Sharia hotel reviews with LLMs and cost-optimised learning</h1>
+<p class="m" style="color:#fff;opacity:.85;margin-bottom:8px">Methods and demos only; final results are confidential and under review.</p><p>From guest reviews to decisions: what guests talk about, how they feel about each aspect, which reviews concern Syariah services, and which improvements to fund within a budget.</p>
+</header>
+<nav><a href="#pipeline">Pipeline</a><a href="#syariah">Syariah aspects</a><a href="#llm">LLM standard</a><a href="#weights">Cost-optimised learning</a><a href="#decide">Decisions</a><a href="#status">Status</a><a href="#refs">References</a></nav>
+<main>
+<section id="pipeline"><h2>Pipeline</h2><div class="grid">
+<div class="card"><h3>1 · Data collection</h3>Selenium scraper for Google Maps reviews, because the Places API returns only five reviews per hotel (first 22,370 reviews of 16 hotels). Current corpus: 67,917 cleaned comments from 82 hotels; registry of 150 hotels in 46 countries prepared. <span class="status done">done</span></div>
+<div class="card"><h3>2 · Cleaning</h3>Encoding repair, emoji to words, contractions, URL/HTML removal, tokenization, domain-adapted spell correction, stop words with negations kept, lemmatization, LLM translation of non-English comments; one scikit-learn transformer. <span class="status done">done</span></div>
+<div class="card"><h3>3 · Aspect discovery</h3>TF-IDF, LDA and BERTopic (MiniLM/BioBERT embeddings, UMAP, HDBSCAN), validated by coherence (NPMI), silhouette, topic diversity and DBCV. <span class="status done">done</span></div>
+<div class="card"><h3>4 · Sentiment labels</h3>VADER baseline against star ratings; k-means on TF-IDF picks the most representative comments for manual labels; staged labelling rounds 40 → 200 → 1,000 → 5,000 → 25,000. <span class="status dev">in progress</span></div>
+<div class="card"><h3>5 · Classifiers</h3>SVM and BiLSTM, SMOTE, 10-fold CV, Wilcoxon test; re-run on a leakage-free split. <span class="status dev">re-running</span></div>
+<div class="card"><h3>6 · Syariah relevance</h3>Keyword rule (223 English keywords, local spellings converted) and cost-sensitive classifiers with class weights set by the cost of each error. <span class="status dev">under review</span></div>
+<div class="card"><h3>7 · LLM-based ABSA</h3>Schema-constrained LLM annotation with evidence spans and self-consistency voting. <span class="status dev">in development</span></div>
+<div class="card"><h3>8 · Decision layer</h3>Budget-constrained choice of improvements, tracked as new reviews arrive. <span class="status dev">method demo</span></div>
+</div>
+<figure style="margin-top:16px"><img src="assets/fig_4d3_framework_before_after.png" alt="framework"><figcaption>Framework before and after the Syariah extension; executed and pending stages are marked.</figcaption></figure></section>
+<section id="syariah"><h2>Thirteen Syariah subaspects (codebook v0.1.0)</h2>
+<p>Halal food assurance · prayer spaces and access · prayer equipment and qibla · ablution · prayer-time assistance · additional prayer activities · religious audio · Ramadan support · gender-separated facilities · modesty and visual privacy · couple verification · alcohol and prohibited products · entertainment policy. A hotel name or the word "Syariah" alone is <b>not</b> evidence.</p>
+<figure><img src="assets/fig_provisional_screening.png" alt="screening"><figcaption>Provisional contextual screening: recorded rule counts, not validated prevalence.</figcaption></figure></section>
+<section id="llm"><h2>Standard for LLM-based sentiment analysis</h2><ol>
+<li><b>Task definition</b> from the SemEval ABSA benchmarks (aspect category + polarity), extended with the 13 Syariah subaspects.</li>
+<li><b>Constrained output:</b> JSON with a fixed aspect list and polarity set; invalid answers are dropped, never repaired.</li>
+<li><b>Evidence required:</b> each aspect needs an exact text span, so every label can be audited.</li>
+<li><b>Reproducible:</b> fixed prompt and few-shot examples in code, temperature 0, model version logged, k-sample self-consistency with an agreement score.</li>
+<li><b>Human gold standard first:</b> two independent reviewers on a 325-review pilot (193/68/64), adjudication, Cohen's kappa.</li>
+<li><b>Leakage control:</b> whole reviews and duplicates in one split, hotel-held-out testing, sealed test set.</li>
+<li><b>Decision-matched metrics:</b> macro-F1, per-aspect precision and recall, and expected error cost.</li>
+<li><b>Baselines:</b> lexicon, transformer, SVM and BiLSTM on the same split.</li>
+<li><b>Documentation:</b> datasheet and model cards; reviewer identities are not published.</li></ol>
+<h3>Worked example (offline demo with stored LLM answers)</h3>
+<table><tr><th>Review (constructed)</th><th>Validated aspects after 3-sample voting</th></tr><tr><td>The prayer room was clean, but breakfast had no halal label.</td><td><b>prayer_spaces_access</b>: positive <span class=m>(agree 1.00)</span><br><b>halal_food_assurance</b>: negative <span class=m>(agree 1.00)</span></td></tr><tr><td>Great location near the mosque, and the staff woke us for Subuh. Room was small.</td><td><b>location</b>: positive <span class=m>(agree 0.67)</span><br><b>prayer_times_assistance</b>: positive <span class=m>(agree 0.67)</span><br><b>rooms</b>: negative <span class=m>(agree 0.67)</span></td></tr><tr><td>Nice Syariah hotel, everything was fine.</td><td><i>none: identity mention only</i></td></tr></table>
+<p class="m">In the second review one of the three answers was not valid JSON and was dropped, so agreement is 2/3. In the third, a single answer that tagged the hotel name as halal food was out-voted.</p>
+<pre>SYSTEM: Return ONLY JSON {"aspects":[{"aspect","polarity","evidence"}]}
+Allowed aspects: rooms, food, ..., halal_food_assurance, prayer_spaces_access, ...
+Rules: evidence must be an exact substring; a hotel name alone is not a Syariah aspect.</pre></section>
+<section id="weights"><h2>Cost-optimised weighted learning</h2>
+<p>Errors do not cost the same. If missing a halal-compliance complaint costs five times a false alarm, the rare class gets weight <i>w</i>, and <i>w</i> is chosen by the lowest out-of-fold cost <code>1·FP + 5·FN</code>, with the same costs for every candidate.</p>
+<table><tr><th>weight w</th><th>false alarms (FP)</th><th>missed (FN)</th><th>recall</th><th>cost per item</th></tr><tr><td>1</td><td>0</td><td>158</td><td>0.0</td><td>0.2633</td></tr><tr><td>1.5</td><td>0</td><td>157</td><td>0.006</td><td>0.2617</td></tr><tr><td>2</td><td>3</td><td>156</td><td>0.013</td><td>0.261</td></tr><tr class=best><td>3</td><td>17</td><td>148</td><td>0.063</td><td>0.2523</td></tr><tr><td>5</td><td>126</td><td>131</td><td>0.171</td><td>0.2603</td></tr><tr><td>8</td><td>318</td><td>103</td><td>0.348</td><td>0.2777</td></tr><tr><td>12</td><td>568</td><td>76</td><td>0.519</td><td>0.316</td></tr><tr><td>20</td><td>946</td><td>53</td><td>0.665</td><td>0.4037</td></tr></table>
+<p class="m">Synthetic data (5% rare class) to show the mechanism; plain accuracy would pick w = 1, the cost rule picks w = 3.</p>
+<figure><img src="assets/fig_4d4_weighted_loss.png" alt="weighted loss"><figcaption>How class weights scale the squared-hinge loss (analytical illustration, not measured errors).</figcaption></figure>
+<div class="note" style="margin-top:12px"><b>Same idea for markets:</b> "OPEC+ signals deeper cuts as demand outlook weakens" carries a bullish supply signal and a bearish demand signal; scoring them separately, weighted by the cost of a wrong trading or procurement call, gives a sentiment feature for price forecasts.</div></section>
+<section id="decide"><h2>From sentiment to a budgeted plan</h2>
+<p>Each improvement has a cost and an expected gain (share of negative mentions × rating impact × fix rate). A 0/1 knapsack picks the set with the largest gain within the budget.</p>
+<p>Illustrative budget of SAR 200k → Halal certification and labelling at breakfast, Renovate prayer room and ablution area, Prayer mats, qibla sign and Quran in every room, Front-desk training on prayer-time service.</p>
+<p class="m">Illustrative inputs, not corpus results. The same chain applies to retail, banking, telecom and healthcare service improvement.</p></section>
+<section id="status"><h2>Status and honesty notes</h2><div class="note"><ul>
+<li>Ongoing research towards a journal article with co-authors.</li>
+<li><b>The final results of the project are confidential and are still being reviewed for improvement.</b> This page shows the methods, the standard and small working demos only.</li><li>Earlier SVM/BiLSTM scores used a split that leaked data and are not reported.</li>
+<li>The review corpus is not redistributed (platform terms and reviewer privacy).</li></ul></div></section>
+<section id="refs"><h2>References</h2><ul class="m" style="font-size:14px">
+<li>Pontiki et al. (2014). SemEval-2014 Task 4: Aspect Based Sentiment Analysis. <a href="https://aclanthology.org/S14-2004">ACL Anthology S14-2004</a></li>
+<li>Pontiki et al. (2016). SemEval-2016 Task 5: Aspect Based Sentiment Analysis. <a href="https://aclanthology.org/S16-1002">ACL Anthology S16-1002</a></li>
+<li>Grootendorst (2022). BERTopic. <a href="https://arxiv.org/abs/2203.05794">arXiv:2203.05794</a></li>
+<li>Zhang et al. (2023). Sentiment analysis in the era of large language models: a reality check. <a href="https://arxiv.org/abs/2305.15005">arXiv:2305.15005</a></li>
+<li>Mitchell et al. (2019). Model cards for model reporting. <a href="https://doi.org/10.1145/3287560.3287596">doi:10.1145/3287560.3287596</a></li>
+<li>Gebru et al. (2021). Datasheets for datasets. <a href="https://doi.org/10.1145/3458723">doi:10.1145/3458723</a></li>
+<li>Jan, Andriansyah, Muna & Aljamaan (2025). A survey of sentiment analysis in halal tourism. Engineering Headway 27. <a href="https://doi.org/10.4028/p-dv2yrq">doi:10.4028/p-dv2yrq</a></li></ul></section>
+</main><footer>© 2026 M Fahrudin Muna · <a href="https://fadin2006.github.io">fadin2006.github.io</a> · code: src/ (MIT)</footer></body></html>

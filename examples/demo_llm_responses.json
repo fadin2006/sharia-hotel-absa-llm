@@ -1,0 +1,26 @@
+[
+  {
+    "review": "The prayer room was clean, but breakfast had no halal label.",
+    "responses": [
+      "{\"aspects\": [{\"aspect\": \"prayer_spaces_access\", \"polarity\": \"positive\", \"evidence\": \"The prayer room was clean\"}, {\"aspect\": \"halal_food_assurance\", \"polarity\": \"negative\", \"evidence\": \"breakfast had no halal label\"}]}",
+      "{\"aspects\": [{\"aspect\": \"prayer_spaces_access\", \"polarity\": \"positive\", \"evidence\": \"The prayer room was clean\"}, {\"aspect\": \"halal_food_assurance\", \"polarity\": \"negative\", \"evidence\": \"breakfast had no halal label\"}, {\"aspect\": \"food\", \"polarity\": \"negative\", \"evidence\": \"breakfast had no halal label\"}]}",
+      "{\"aspects\": [{\"aspect\": \"prayer_spaces_access\", \"polarity\": \"positive\", \"evidence\": \"The prayer room was clean\"}, {\"aspect\": \"halal_food_assurance\", \"polarity\": \"negative\", \"evidence\": \"breakfast had no halal label\"}]}"
+    ]
+  },
+  {
+    "review": "Great location near the mosque, and the staff woke us for Subuh. Room was small.",
+    "responses": [
+      "{\"aspects\": [{\"aspect\": \"location\", \"polarity\": \"positive\", \"evidence\": \"Great location near the mosque\"}, {\"aspect\": \"prayer_times_assistance\", \"polarity\": \"positive\", \"evidence\": \"the staff woke us for Subuh\"}, {\"aspect\": \"rooms\", \"polarity\": \"negative\", \"evidence\": \"Room was small\"}]}",
+      "{\"aspects\": [{\"aspect\": \"location\", \"polarity\": \"positive\", \"evidence\": \"Great location near the mosque\"}, {\"aspect\": \"prayer_times_assistance\", \"polarity\": \"positive\", \"evidence\": \"the staff woke us for Subuh\"}, {\"aspect\": \"rooms\", \"polarity\": \"negative\", \"evidence\": \"Room was small\"}]}",
+      "Sure! Here is the analysis: the room was small."
+    ]
+  },
+  {
+    "review": "Nice Syariah hotel, everything was fine.",
+    "responses": [
+      "{\"aspects\": []}",
+      "{\"aspects\": [{\"aspect\": \"halal_food_assurance\", \"polarity\": \"positive\", \"evidence\": \"Nice Syariah hotel\"}]}",
+      "{\"aspects\": []}"
+    ]
+  }
+]
